@@ -74,6 +74,6 @@ RUN useradd --uid 10001 --create-home --home-dir /home/analyse analyse
 USER 10001
 ENV HOME=/home/analyse \
     YOLO_CONFIG_DIR=/tmp \
-    YOLO_OFFLINE=1 \
+    YOLO_OFFLINE=true \
     MPLCONFIGDIR=/tmp/matplotlib
 ENTRYPOINT ["python", "scripts/masques_for_file.py"]

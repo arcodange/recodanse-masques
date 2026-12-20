@@ -79,8 +79,9 @@ docker run --rm --network none -v "$PWD/videos:/videos" recodanse-masques \
   /videos/cours.mp4 --out /videos/sortie
 ```
 
-L'image tourne sans réseau : les modèles y sont embarqués et `YOLO_OFFLINE=1` empêche
-ultralytics d'en chercher un en ligne. Le résultat arrive dans
+L'image tourne sans réseau : les modèles y sont embarqués et `YOLO_OFFLINE=true` empêche
+ultralytics d'en chercher un en ligne et d'envoyer ses statistiques d'usage. ⚠ Seul `true` compte
+(ultralytics 8.4.48, `utils/__init__.py`) : avec `1`, il se croit en ligne. Le résultat arrive dans
 `videos/sortie/cours.masques.kadans.json` ; le dossier monté doit être accessible en
 écriture à l'utilisateur `10001` du conteneur.
 
@@ -92,7 +93,7 @@ pip install --index-url https://download.pytorch.org/whl/cpu -r requirements-tor
 pip install --no-deps -r requirements.lock.txt && pip check
 # les modèles : voir le tableau ci-dessous (yolov8n-pose.pt à la racine du dépôt,
 # les deux .onnx dans $TORCH_HOME/hub/checkpoints)
-YOLO_OFFLINE=1 python scripts/masques_for_file.py cours.mp4 --out sortie
+YOLO_OFFLINE=true python scripts/masques_for_file.py cours.mp4 --out sortie
 ```
 
 Options : `--frame-decimation N` (une image sur N, 5 par défaut), `--device cpu`,
